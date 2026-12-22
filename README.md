@@ -11,7 +11,7 @@ Vitrina pública de los emprendimientos de Cátedra UNINAVARRA / LION HUB EVENT.
 - **Admin:** dashboard, ediciones (con rúbrica y jurado experto), emprendimientos, jurados, resultados (comité + comunidad, finalistas automáticos, matriz de evaluaciones), apoyos, comentarios, usuarios, categorías y exportes CSV.
 
 ## Stack
-Laravel 10 · PHP 8.1 · MySQL · Blade + Tailwind CSS 3 + Alpine.js · Font Awesome · Chart.js (admin)
+Laravel 13 · PHP 8.3+ · MySQL · Blade + Tailwind CSS 3 + Alpine.js · Font Awesome · Chart.js (admin)
 
 ## Instalación local (Laragon)
 ```bash

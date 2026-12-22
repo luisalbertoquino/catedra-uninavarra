@@ -105,6 +105,15 @@ return [
     |
     */
 
+    /*
+    | Cache Serialization
+    |
+    | Solo se guardan arreglos y valores simples en caché: no se permite
+    | deserializar objetos PHP (protege contra ataques de deserialización).
+    */
+
+    'serializable_classes' => false,
+
     'prefix' => env('CACHE_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_').'_cache_'),
 
 ];

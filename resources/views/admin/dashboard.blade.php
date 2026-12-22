@@ -31,7 +31,7 @@
                 @if ($edition->final_at)
                     <div class="text-left sm:text-right">
                         <div class="text-sm font-semibold uppercase tracking-wide text-white/90">Gran final</div>
-                        <div class="font-display text-2xl font-semibold text-white">{{ $edition->final_at->isFuture() ? 'en '.now()->diffInDays($edition->final_at).' días' : $edition->final_at->translatedFormat('j M Y') }}</div>
+                        <div class="font-display text-2xl font-semibold text-white">{{ $edition->final_at->isFuture() ? 'en '.(int) now()->diffInDays($edition->final_at).' días' : $edition->final_at->translatedFormat('j M Y') }}</div>
                         <div class="text-sm text-white/90">{{ $edition->final_at->translatedFormat('l j \d\e F, g:i a') }}</div>
                     </div>
                 @endif

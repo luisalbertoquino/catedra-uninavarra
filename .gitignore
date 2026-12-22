@@ -20,3 +20,4 @@ yarn-error.log
 
 # Datos reales exportados (nombres de estudiantes y logos): no se suben a git mientras el repositorio sea público
 /database/data/
+/storage/backups

@@ -11,7 +11,7 @@ mysql --version; git --version; node -v; composer -V
 ```
 
 ## 2. PHP 8.3 para LiteSpeed
-> Usa **lsphp83**: Laravel 10 es compatible con PHP 8.1–8.3 (no con 8.4). MariaDB 10.6+ / 11.x funciona igual que MySQL.
+> Usa **lsphp83** (o superior): Laravel 13 necesita PHP 8.3 o más reciente. MariaDB 10.6+ / 11.x funciona igual que MySQL.
 ```bash
 wget -O - https://repo.litespeed.sh | bash          # repositorio de LiteSpeed (si no está agregado)
 apt install -y lsphp83 lsphp83-common lsphp83-mysql lsphp83-curl lsphp83-intl lsphp83-opcache
@@ -125,6 +125,15 @@ php artisan catedra:jurados-prueba --limpiar       # al terminar la práctica: q
 Después de cada `git push`:
 ```bash
 cd /var/www/catedra-uninavarra && bash scripts/deploy.sh
+```
+El script verifica que haya PHP 8.3+, pone el sitio en mantenimiento, **guarda una copia de la base de datos** en `storage/backups/` (conserva las 10 últimas), descarga los cambios, instala dependencias, ejecuta solo las migraciones nuevas (`migrate --force`, nunca borra tablas ni datos), compila y vuelve a abrir el sitio.
+
+> **Nunca** ejecutes en el servidor `migrate:fresh`, `migrate:refresh`, `migrate:reset`, `db:wipe` ni `migrate --seed`: borran o reemplazan los datos reales.
+
+Restaurar una copia si algo sale mal:
+```bash
+ls -lt storage/backups/                       # la más reciente aparece primero
+gunzip < storage/backups/catedra-AAAAMMDD-HHMMSS.sql.gz | mysql -u catedra -p catedra
 ```
 
 ## 11. Pendientes para producción
