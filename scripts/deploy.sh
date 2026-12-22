@@ -55,7 +55,7 @@ echo "→ Descargando cambios"
 git pull --ff-only
 
 echo "→ Dependencias PHP"
-composer install --no-interaction --prefer-dist --optimize-autoloader
+composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
 echo "→ Migraciones"
 $PHP_BIN artisan migrate --force
