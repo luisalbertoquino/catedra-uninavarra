@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Actualiza el servidor con la última versión de GitHub.
 # Uso (desde la carpeta del proyecto):  bash scripts/deploy.sh
-# Variables opcionales: PHP_BIN (por defecto "php"), WEB_USER (por defecto "nobody", usuario de OpenLiteSpeed),
+# Variables opcionales: PHP_BIN (por defecto "php"), WEB_USER (por defecto "www-data", usuario con el que corre lsphp en el servidor),
 #                       SKIP_BACKUP=1 para no copiar la base de datos, KEEP_BACKUPS (por defecto 10)
 set -euo pipefail
 
 PHP_BIN="${PHP_BIN:-php}"
-WEB_USER="${WEB_USER:-nobody}"
-WEB_GROUP="${WEB_GROUP:-nogroup}"
+WEB_USER="${WEB_USER:-www-data}"
+WEB_GROUP="${WEB_GROUP:-www-data}"
 KEEP_BACKUPS="${KEEP_BACKUPS:-10}"
 cd "$(dirname "$0")/.."
 

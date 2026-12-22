@@ -75,7 +75,7 @@ php artisan migrate --seed --force    # crea tablas + datos de demostración (cu
 php artisan storage:link
 npm ci && npm run build
 php artisan config:cache && php artisan route:cache && php artisan view:cache
-chown -R nobody:nogroup storage bootstrap/cache   # usuario con el que corre OpenLiteSpeed
+chown -R www-data:www-data storage bootstrap/cache   # usuario con el que corre lsphp (UID 33; confirmar con: id -nu 33)
 chmod -R ug+rwX storage bootstrap/cache
 ```
 
@@ -110,7 +110,7 @@ scp -r database/data root@SERVIDOR:/var/www/catedra-uninavarra/database/
 # En el servidor
 cd /var/www/catedra-uninavarra
 php artisan db:seed --class=PortafolioRealSeeder --force
-chown -R nobody:nogroup storage
+chown -R www-data:www-data storage
 ```
 El seeder crea o actualiza la edición con su configuración, las categorías, los 15 emprendimientos con equipos y logos, y elimina los emprendimientos ficticios de esa edición. Se puede ejecutar varias veces sin duplicar.
 
