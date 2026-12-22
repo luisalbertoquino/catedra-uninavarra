@@ -25,7 +25,7 @@ $PHP_BIN artisan down --retry=30 || true
 
 if [ "${SKIP_BACKUP:-0}" != "1" ]; then
     echo "→ Copia de seguridad de la base de datos"
-    DUMP_BIN="$(command -v mysqldump || command -v mariadb-dump || true)"
+    DUMP_BIN="$(command -v mariadb-dump || command -v mysqldump || true)"
     if [ -z "$DUMP_BIN" ]; then
         echo "✖ No se encontró mysqldump. Instálalo o ejecuta con SKIP_BACKUP=1 si ya tienes una copia." >&2
         exit 1
